@@ -16,8 +16,8 @@
             "mode" : "loop"
           },
           "tonguewindup" : {
-            "frames" : 5,
-            "cycle" : 1.0,
+            "frames" : 7,
+            "cycle" : 0.8,
             "mode" : "end"
           },
           "tongue" : {
@@ -28,10 +28,18 @@
           "chargewindup" : {
             "frames" : 2,
             "cycle" : 0.2,
+            "mode" : "transition",
+            "transition": "chargewinduploop"
+          },
+          "chargewinduploop" : {
+            "frames" : 2,
+            "cycle" : 0.2,
             "mode" : "loop"
           },
           "charge" : {
-            "frames" : 1
+            "frames" : 4,
+            "cycle" : 0.4,
+            "mode" : "loop"
           }
         }
       },
@@ -100,6 +108,11 @@
             "chargewindup" : {
               "properties" : {
                 "image" : "<partImage>:chargewindup.<frame>"
+              }
+            },
+            "chargewinduploop" : {
+              "properties" : {
+                "image" : "<partImage>:chargewinduploop.<frame>"
               }
             },
             "charge" : {
