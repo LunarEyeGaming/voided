@@ -1,5 +1,6 @@
-require "/scripts/util.lua"
 require "/scripts/interp.lua"
+require "/scripts/status.lua"
+require "/scripts/util.lua"
 require "/scripts/companions/capturable.lua"
 
 local maxRadius
@@ -17,6 +18,7 @@ local currentAngle
 local currentRadius
 local shouldDieVar
 local latchToEntity
+local latchDamage
 
 function init()
   maxRadius = config.getParameter("maxRadius")
@@ -49,11 +51,22 @@ function init()
 
   status.addEphemeralEffect("invulnerable")
 
+  latchDamage = damageListener("inflictedDamage", function(notifications)
+    ---@type DamageNotification
+    for _, notification in ipairs(notifications) do
+      if masterId and world.entityExists(masterId) then
+        world.callScriptedEntity(masterId, "status.modifyResource", "health", notification.healthLost)
+      end
+    end
+  end)
+
   initTether()
 end
 
 function update(dt)
   mcontroller.controlFace(1)
+
+  latchDamage:update()
 
   capturable.update(dt)
 
