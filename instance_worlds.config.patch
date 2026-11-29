@@ -16,18 +16,18 @@
         "sunType" : "v-extradimensional",
         "ambientLightLevel" : [ 24, 28, 24 ],
         "skyColoring" : {
-          // Blue
+          // Pink, blurple, pink, yellow
           "mainColor" : [255, 255, 255],
 
-          "morningColors" : [ [48, 48, 140, 80], [93, 93, 199, 160] ],
-          "dayColors" : [ [88, 88, 199, 120], [121, 121, 219, 200] ],
-          "eveningColors" : [ [48, 48, 140, 80], [93, 93, 199, 160] ],
-          "nightColors" : [ [13, 13, 54, 60], [13, 13, 54, 120] ],
+          "morningColors" : [ [212, 36, 144, 80], [255, 71, 71, 160] ],
+          "dayColors" : [ [196, 176, 255, 120], [170, 116, 214, 200] ],
+          "eveningColors" : [ [212, 36, 144, 80], [255, 71, 71, 160] ],
+          "nightColors" : [ [97, 85, 33, 80], [97, 85, 33, 160] ],
 
-          "morningLightColor" : [75, 75, 171],
-          "dayLightColor" : [131, 131, 201],
-          "eveningLightColor" : [75, 75, 171],
-          "nightLightColor" : [24, 24, 71]
+          "morningLightColor" : [171, 60, 88],
+          "dayLightColor" : [175, 130, 209],
+          "eveningLightColor" : [171, 60, 88],
+          "nightLightColor" : [69, 60, 23]
         },
         "satellites" : [ {
           "pos" : [ 0.310561, 0.35497 ],
