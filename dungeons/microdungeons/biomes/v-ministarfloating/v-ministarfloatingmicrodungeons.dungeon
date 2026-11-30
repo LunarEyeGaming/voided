@@ -5,7 +5,7 @@
     "rules" : [
     ],
 
-    "anchor" : [ "floating1", "floating2", "floating3", "floating4" ],
+    "anchor" : [ "floating1", "floating2", "floating3", "floating4", "floating5" ],
 
     "gravity" : 80,
     "maxRadius" : 1000000,
@@ -41,6 +41,13 @@
         [ "maxSpawnCount", [1] ]
       ],
       "def" : [ "tmx", "floating4.json" ]
+    },
+    {
+      "name" : "floating5",
+      "rules" : [
+        [ "maxSpawnCount", [1] ]
+      ],
+      "def" : [ "tmx", "floating5.json" ]
     }
   ]
 }
