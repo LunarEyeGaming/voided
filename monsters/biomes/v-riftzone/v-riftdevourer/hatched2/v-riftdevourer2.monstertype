@@ -13,8 +13,11 @@
   "baseParameters" : {
 
     "scripts" : [
-      "/monsters/monster.lua"
+      "/monsters/monster.lua",
+      "/monsters/biomes/v-riftzone/v-riftdevourer/v-riftdevourerplugin.lua"
     ],
+
+    "tongueOffset" : [2.0, -0.375],
 
     "initialScriptDelta" : 1,
     "behaviorUpdateDelta" : 3,
@@ -61,7 +64,7 @@
                 }
               }
             },
-            "fireOffset" : [0.0, 0.0],
+            "fireOffset" : [2.0, -0.375],
             "fireSound" : "",
             "fireState" : "tongue",
 

@@ -12,6 +12,7 @@ local latchRadius
 local masterId
 local startAngle
 local tetherOffset
+local tonguePosition
 
 local state
 local currentAngle
@@ -33,6 +34,8 @@ function init()
     shouldDieVar = true
     return
   end
+
+  tonguePosition = world.callScriptedEntity(masterId, "tonguePosition")
 
   status.setStatusProperty("headId", masterId)
 
@@ -75,7 +78,9 @@ function update(dt)
     return
   end
 
-  local distance = world.magnitude(mcontroller.position(), world.entityPosition(masterId))
+  tonguePosition = world.callScriptedEntity(masterId, "tonguePosition")
+
+  local distance = world.magnitude(mcontroller.position(), tonguePosition)
   if distance <= invulnerableDistance then
     status.addEphemeralEffect("invulnerable")
   else
@@ -96,7 +101,7 @@ function updateTether(dt)
     return
   end
 
-  local tetherPosition = world.entityPosition(masterId)
+  local tetherPosition = tonguePosition
   local tetherStart = vec2.add(mcontroller.position(), tetherOffset)
   local tetherDistance = world.distance(tetherPosition, tetherStart)
   local tetherLength = vec2.mag(tetherDistance)
@@ -109,7 +114,7 @@ end
 
 function setAngleMagPosition()
   local offset = vec2.withAngle(currentAngle, currentRadius)
-  mcontroller.setPosition(vec2.add(world.entityPosition(masterId), offset))
+  mcontroller.setPosition(vec2.add(tonguePosition, offset))
 end
 
 function findLatchEntity()
@@ -182,8 +187,8 @@ function states.latch()
     coroutine.yield()
   end
 
-  local startDistance = world.magnitude(mcontroller.position(), world.entityPosition(masterId))
-  currentAngle = vec2.angle(world.distance(mcontroller.position(), world.entityPosition(masterId)))
+  local startDistance = world.magnitude(mcontroller.position(), tonguePosition)
+  currentAngle = vec2.angle(world.distance(mcontroller.position(), tonguePosition))
 
   timer = 0
   while timer < shrinkTime do
