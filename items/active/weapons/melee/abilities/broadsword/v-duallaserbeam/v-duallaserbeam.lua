@@ -27,9 +27,8 @@ function DualBeam:init()
   end
 
   if storage.overheat then
-    sb.logInfo("%s", world.time() - storage.lastOverheatUpdateTime)
     if world.time() - storage.lastOverheatUpdateTime >= 0 then
-      self.overheat = storage.overheat - (world.time() - storage.lastOverheatUpdateTime) * self.overheatDecreaseRate
+      self.overheat = math.max(0, storage.overheat - (world.time() - storage.lastOverheatUpdateTime) * self.overheatDecreaseRate)
     else
       self.overheat = storage.overheat
     end
