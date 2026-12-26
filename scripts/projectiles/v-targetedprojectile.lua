@@ -1,6 +1,21 @@
+local autoTargetRange
+
 local target
 
 function init()
+  autoTargetRange = config.getParameter("autoTargetRange")
+
+  if autoTargetRange then
+    local queried = world.entityQuery(entity.position(), autoTargetRange, {includedTypes = {"creature"}})
+    for _, entityId in ipairs(queried) do
+      if not world.lineTileCollision(entity.position(), world.entityPosition(entityId)) and world.entityCanDamage(projectile.sourceEntity(), entityId) then
+        target = entityId
+        break
+      end
+    end
+    if not target then projectile.die() end
+  end
+
   message.setHandler("setTarget", function(_, _, entityId)
     target = entityId
   end)

@@ -1,0 +1,22 @@
+{
+  "projectileName" : "v-riftdevourer3shotprewindup",
+  "image" : "riftdevourer3shot.png",
+  "physics" : "laser",
+  "bounces" : 0,
+  "animationCycle" : 0.25,
+  "frameNumber" : 2,
+  "timeToLive" : 0.15,
+  "actionOnReap" : [
+    {
+      "action" : "projectile",
+      "type" : "v-riftdevourer3shotwindup",
+      "inheritDamageFactor" : 1,
+      "inheritSpeedFactor" : 1
+    }
+  ],
+  "power" : 5.0,
+  "speed" : 50,
+  "damageKind" : "acid",
+  "emitters" : [ "poisonplasmarocket", "poisondrip" ],
+  "statusEffects" : ["v-voideffect"]
+}

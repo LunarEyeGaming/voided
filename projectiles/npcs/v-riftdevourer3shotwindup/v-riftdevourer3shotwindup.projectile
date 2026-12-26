@@ -1,0 +1,21 @@
+{
+  "projectileName" : "v-riftdevourer3shotwindup",
+  "image" : "riftdevourer3shotwindup.png",
+  "physics" : "hover",
+  "bounces" : -1,
+  "animationCycle" : 1,
+  "frameNumber" : 1,
+  "timeToLive" : 0.5,
+  "orientationLocked" : true,
+  "power" : 5.0,
+  "speed" : 50,
+  "damageKind" : "acid",
+  "emitters" : [ "poisonplasmarocket", "poisondrip" ],
+  "statusEffects" : ["v-voideffect"],
+  "scripts" : [ "/scripts/projectiles/v-targetedprojectile.lua" ],
+  "scriptDelta" : 1,
+
+  "autoTargetRange" : 75,
+  "projectileType" : "v-riftdevourer3shot",
+  "inheritDamageFactor" : 1
+}

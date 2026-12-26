@@ -135,23 +135,18 @@
             "windupTime" : 0.75,
             "windupStopForce" : 200,
 
-            "aimAtTarget" : true,
-            "projectileType" : "v-mushroomspiderspit",
+            "aimAtTarget" : false,
+            "inaccuracy" : 0.1,
+            "aimDirection" : [0, 1],
+            "projectileType" : "v-riftdevourer3shotprewindup",
             "projectileParameters" : {
               "power" : 15,
-              "speed" : 50,
-              "statusEffects" : ["v-voideffect"]
+              "speed" : 25
             },
-            "fireOffset" : [0.25, -1.25],
-            "projectileCount" : 3,
-            "projectileInterval" : 0.25,
+            "fireOffsets" : [[-1.625, 2.875], [-2.75, 1.5], [-2.75, -0.375], [-2.5, -1.75], [-1.5, -3.125], [-0.25, -3.25]],
+            "projectileCount" : 1,
             "fireSound" : "",
             "fireState" : "spit",
-            "fireDelay" : 0.1,
-
-            "fireArc": true,
-            "projectileSpeed": 50,
-            "gravityMultiplier": 0.6,
 
             "winddownState" : "idle",
             "winddownTime" : 0.3
