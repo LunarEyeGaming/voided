@@ -13,7 +13,9 @@
   ],
   "power" : 5.0,
   "speed" : 50,
-  "damageKind" : "acid",
-  "emitters" : [ "poisonplasmarocket", "poisondrip" ],
+  "fullbright" : true,
+  "lightColor" : [51, 41, 71],
+  "damageKind" : "v-void",
+  "emitters" : [ "v-voiddrip" ],
   "statusEffects" : ["v-voideffect"]
 }

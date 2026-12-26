@@ -16,7 +16,7 @@
             "mode" : "loop"
           },
           "tonguewindup" : {
-            "frames" : 8,
+            "frames" : 10,
             "cycle" : 0.8,
             "mode" : "end"
           },
@@ -40,10 +40,15 @@
             "mode" : "loop"
           },
           "spitwindup" : {
-            "frames" : 1
+            "frames" : 4,
+            "cycle" : 0.4,
+            "mode" : "loop"
           },
           "spit" : {
-            "frames" : 1
+            "frames" : 4,
+            "cycle" : 0.4,
+            "mode" : "transition",
+            "transition" : "idle"
           }
         }
       },
