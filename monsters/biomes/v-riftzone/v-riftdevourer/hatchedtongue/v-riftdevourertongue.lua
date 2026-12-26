@@ -50,6 +50,8 @@ function init()
 
   shouldDieVar = false
 
+  monster.setDamageBar("None")
+
   monster.setAnimationParameter("chains", config.getParameter("chains"))
 
   status.addEphemeralEffect("invulnerable")
