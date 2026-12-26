@@ -58,7 +58,7 @@ function init()
     ---@type DamageNotification
     for _, notification in ipairs(notifications) do
       if masterId and world.entityExists(masterId) then
-        world.callScriptedEntity(masterId, "status.modifyResource", "health", notification.healthLost)
+        world.callScriptedEntity(masterId, "heal", notification.healthLost)
       end
     end
   end)

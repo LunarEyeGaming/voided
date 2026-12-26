@@ -6,24 +6,38 @@
         "default" : "idle",
         "states" : {
           "idle" : {
-            "frames" : 1
+            "frames" : 4,
+            "cycle" : 1.0,
+            "mode" : "loop"
           },
           "fly" : {
-            "frames" : 1,
+            "frames" : 4,
             "cycle" : 1,
             "mode" : "loop"
           },
           "tonguewindup" : {
-            "frames" : 1
+            "frames" : 8,
+            "cycle" : 0.8,
+            "mode" : "end"
           },
           "tongue" : {
             "frames" : 1
           },
           "chargewindup" : {
-            "frames" : 1
+            "frames" : 2,
+            "cycle" : 0.2,
+            "mode" : "transition",
+            "transition" : "chargewinduploop"
+          },
+          "chargewinduploop" : {
+            "frames" : 2,
+            "cycle" : 0.2,
+            "mode" : "loop"
           },
           "charge" : {
-            "frames" : 1
+            "frames" : 4,
+            "cycle" : 0.4,
+            "mode" : "loop"
           },
           "spitwindup" : {
             "frames" : 1
@@ -98,6 +112,11 @@
             "chargewindup" : {
               "properties" : {
                 "image" : "<partImage>:chargewindup.<frame>"
+              }
+            },
+            "chargewinduploop" : {
+              "properties" : {
+                "image" : "<partImage>:chargewinduploop.<frame>"
               }
             },
             "charge" : {
@@ -195,6 +214,29 @@
     "levelUp" : {
       "particles" : [
         { "particle" : "monsterlevelup" }
+      ]
+    },
+    "heal" : {
+      "burstCount" : 30,
+      "particles" : [
+        {
+          "particle" : {
+            "type" : "animated",
+            "mode" : "LoopForever",
+            "animation" : "/animations/statuseffects/heal/heal.animation",
+            "size" : 0.8,
+            "position" : [0.0, 0.0],
+            "offsetRegion" : [0, 0, 0, 0],
+            "initialVelocity" : [0, 1.0],
+            "finalVelocity" : [0, 5.0],
+            "approach" : [0, 10],
+            "timeToLive" : 0.85,
+            "variance" : {
+              "initialVelocity" : [0.5, 1.0],
+              "size" : 0.3
+            }
+          }
+        }
       ]
     }
   },
