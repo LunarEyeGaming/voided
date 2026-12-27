@@ -1,0 +1,77 @@
+{
+  "objectName" : "v-wildghostblossomseed",
+  "colonyTags" : ["nature"],
+  "rarity" : "Common",
+  "category" : "seed",
+  "description" : "<todo>",
+  "shortdescription" : "Ghost Blossom Seed",
+  // "objectType" : "farmable",
+  "printable" : false,
+  "price" : 15,
+  "hasObjectItem" : false,
+
+  "biomePlaced" : true,
+
+  "apexDescription" : "<todo>",
+  "avianDescription" : "<todo>",
+  "floranDescription" : "<todo>",
+  "glitchDescription" : "<todo>",
+  "humanDescription" : "<todo>",
+  "hylotlDescription" : "<todo>",
+  "novakidDescription" : "<todo>",
+
+  "inventoryIcon" : "ghostblossomseedicon.png",
+  "orientations" : [
+    {
+      "dualImage" : "ghostblossomseed.png:<color>.<stage>.<alt>",
+      "imagePosition" : [0, 0],
+      "frames" : 1,
+      "animationCycle" : 0.5,
+
+      "spaces" : [ [0, 1],
+                   [0, 0] ],
+      "requireTilledAnchors" : false,
+      "anchors" : [ "bottom" ]
+
+    }
+  ],
+
+  "animation" : "/objects/farmables/v-scriptedfarmable.animation",
+
+  "animationParts" : {
+    "crop" : "ghostblossomseed.png"
+  },
+
+  "animationPosition" : [0, 0],
+
+  "radioMessagesOnPickup" : [ "pickupseed" ],
+
+  "stages" : [
+    {
+      "duration" : [280, 320]
+    },
+    {
+      "duration" : [280, 320]
+    },
+    {
+      "alts" : 1,
+      "duration" : [1170, 1230]
+    },
+    {
+      "alts" : 1,
+      "harvestPool" : "v-ghostblossomHarvest",
+      "resetToStage" : 2,
+      "lightColor" : [44, 7, 39]
+    }
+  ],
+
+  "breakDropOptions" : [
+    [ [ "v-ghostblossomseed", 1, { } ] ]
+  ],
+
+  "consumeSoilMoisture" : false,
+
+  "scripts" : [ "/objects/farmables/v-scriptedfarmable.lua", "v-ghostblossomseed.lua" ],
+
+  "titanDetectionRange" : 250
+}

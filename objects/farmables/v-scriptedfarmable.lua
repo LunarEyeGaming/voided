@@ -97,6 +97,12 @@ function setStage(stageNum)
     storage.nextStageTime = nil
   end
 
+  if stageConfig.lightColor then
+    object.setLightColor(stageConfig.lightColor)
+  else
+    object.setLightColor({0, 0, 0})
+  end
+
   animator.setGlobalTag("stage", stageNum - 1)
 
   if stageConfig.alts then
