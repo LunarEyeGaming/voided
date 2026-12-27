@@ -30,7 +30,7 @@ function init()
   baseScale = 1
   pulsatePeriod = 1
   pulsateAmpStart = 0.0
-  pulsateAmpEnd = 0.05
+  pulsateAmpEnd = 0.085
   pulsateCrescendoTime = 10
 
   fadeTime = 1
