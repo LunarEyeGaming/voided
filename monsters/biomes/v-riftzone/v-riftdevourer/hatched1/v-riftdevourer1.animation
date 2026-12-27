@@ -18,7 +18,10 @@
           "tonguewindup" : {
             "frames" : 10,
             "cycle" : 1.0,
-            "mode" : "end"
+            "mode" : "end",
+            "frameProperties" : {
+              "immediateSound" : [ "/sfx/npc/monsters/v_riftdevourer_sticktongueout.ogg", "", "", "", "/sfx/npc/monsters/v_riftdevourer1_tongue_swingwindup.ogg" ]
+            }
           },
           "tongue" : {
             "frames" : 1,

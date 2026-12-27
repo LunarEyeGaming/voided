@@ -18,7 +18,10 @@
           "tonguewindup" : {
             "frames" : 10,
             "cycle" : 0.8,
-            "mode" : "end"
+            "mode" : "end",
+            "frameProperties" : {
+              "immediateSound" : [ "/sfx/npc/monsters/v_riftdevourer_sticktongueout.ogg", "", "", "", "/sfx/npc/monsters/v_riftdevourer3_tongue_swingwindup.ogg" ]
+            }
           },
           "tongue" : {
             "frames" : 1
@@ -27,7 +30,10 @@
             "frames" : 2,
             "cycle" : 0.2,
             "mode" : "transition",
-            "transition" : "chargewinduploop"
+            "transition" : "chargewinduploop",
+            "properties" : {
+              "immediateSound" : "/sfx/npc/monsters/v_riftdevourer3_chargewindup.ogg"
+            }
           },
           "chargewinduploop" : {
             "frames" : 2,
@@ -37,12 +43,18 @@
           "charge" : {
             "frames" : 4,
             "cycle" : 0.4,
-            "mode" : "loop"
+            "mode" : "loop",
+            "properties" : {
+              "immediateSound" : "/sfx/npc/monsters/v_riftdevourer3_charge.ogg"
+            }
           },
           "spitwindup" : {
             "frames" : 4,
             "cycle" : 0.4,
-            "mode" : "loop"
+            "mode" : "loop",
+            "properties" : {
+              "persistentSound" : "/sfx/npc/monsters/v_riftdevourer3_spitwindup_loop.ogg"
+            }
           },
           "spit" : {
             "frames" : 4,
@@ -248,6 +260,7 @@
 
   "sounds" : {
     "aggroHop" : [ "/sfx/npc/monsters/monster_surprise.ogg" ],
-    "deathPuff" : [ "/sfx/npc/enemydeathpuff.ogg" ]
+    "deathPuff" : [ "/sfx/npc/enemydeathpuff.ogg" ],
+    "spit" : [ "/sfx/npc/monsters/v_riftdevourer3_spit1.ogg", "/sfx/npc/monsters/v_riftdevourer3_spit2.ogg" ]
   }
 }

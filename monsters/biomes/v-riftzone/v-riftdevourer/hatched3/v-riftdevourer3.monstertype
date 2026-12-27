@@ -60,7 +60,7 @@
                   "expandTime" : 1.0,
                   "orbitTime" : 0.0,
                   "shrinkTime" : 1.0,
-                  "invulnerableDistance" : 99
+                  "appearSound" : "appear3"
                 }
               }
             },
@@ -145,7 +145,7 @@
             },
             "fireOffsets" : [[-1.625, 2.875], [-2.75, 1.5], [-2.75, -0.375], [-2.5, -1.75], [-1.5, -3.125], [-0.25, -3.25]],
             "projectileCount" : 1,
-            "fireSound" : "",
+            "fireSound" : "spit",
             "fireState" : "spit",
 
             "winddownState" : "idle",

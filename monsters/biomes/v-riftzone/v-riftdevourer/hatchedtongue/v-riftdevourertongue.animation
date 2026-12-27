@@ -10,7 +10,6 @@
             "cycle" : 0.4,
             "mode" : "loop",
             "properties" : {
-              "immediateSound" : "/sfx/npc/monsters/v_morphumbig_attack.ogg",
               "persistentSound" : "/sfx/npc/monsters/v_morphumbig_attackloop.ogg"
             }
           },
@@ -135,6 +134,9 @@
 
   "sounds" : {
     "aggroHop" : [ "/sfx/npc/monsters/monster_surprise.ogg" ],
-    "deathPuff" : [ "/sfx/npc/enemydeathpuff.ogg" ]
+    "deathPuff" : [ "/sfx/npc/enemydeathpuff.ogg" ],
+    "appear1" : [ "/sfx/npc/monsters/v_riftdevourer1_tongue_swing.ogg" ],
+    "appear2" : [ "/sfx/npc/monsters/v_riftdevourer2_tongue_swing.ogg" ],
+    "appear3" : [ "/sfx/npc/monsters/v_riftdevourer3_tongue_swing.ogg" ]
   }
 }

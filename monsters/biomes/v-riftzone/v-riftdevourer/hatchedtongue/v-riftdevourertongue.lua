@@ -6,7 +6,6 @@ require "/scripts/companions/capturable.lua"
 local maxRadius
 local expandTime
 local shrinkTime
-local invulnerableDistance
 local latchTime
 local latchRadius
 local masterId
@@ -26,7 +25,6 @@ function init()
   expandTime = config.getParameter("expandTime")
   latchTime = config.getParameter("latchTime")
   shrinkTime = config.getParameter("shrinkTime")
-  invulnerableDistance = config.getParameter("invulnerableDistance")
   latchRadius = config.getParameter("latchRadius")
   masterId = config.getParameter("masterId")
   startAngle = vec2.angle(config.getParameter("aimVector", {1, 0}))
@@ -46,7 +44,7 @@ function init()
   end)
 
   state = FSM:new()
-  state:set(states.expand)
+  state:set(states.postInit)
 
   shouldDieVar = false
 
@@ -82,12 +80,7 @@ function update(dt)
 
   tonguePosition = world.callScriptedEntity(masterId, "tonguePosition")
 
-  local distance = world.magnitude(mcontroller.position(), tonguePosition)
-  if distance <= invulnerableDistance then
-    status.addEphemeralEffect("invulnerable")
-  else
-    status.removeEphemeralEffect("invulnerable")
-  end
+  status.addEphemeralEffect("invulnerable")
 
   state:update(dt)
 
@@ -133,6 +126,16 @@ function shouldDie()
 end
 
 states = {}
+
+function states.postInit()
+  for _ = 0, 1 do
+    coroutine.yield()
+  end
+
+  animator.playSound(config.getParameter("appearSound"))
+
+  state:set(states.expand)
+end
 
 function states.expand()
   currentAngle = startAngle
