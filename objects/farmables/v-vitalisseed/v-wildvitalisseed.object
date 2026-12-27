@@ -77,7 +77,14 @@
     {
       "alts" : 1,
       "harvestPool" : "v-vitalisHarvest",
-      "resetToStage" : 3
+      "resetToStage" : 3,
+      "voidStage" : 8
+    },
+    {
+      "alts" : 1,
+      "harvestPool" : "v-vitalisVoidHarvest",
+      "resetToStage" : 3,
+      "normalStage" : 7
     }
   ],
 
@@ -126,5 +133,14 @@
         "8ccd64" : "c38bda"
       }
     }
-  ]
+  ],
+
+  "voidPaletteSwap" : {
+    "0c440d" : "2c0727",
+    "2c7e22" : "411a4a",
+    "5eaa43" : "5c366f",
+    "8ccd64" : "8866a3"
+  },
+
+  "titanDetectionRange" : 250
 }

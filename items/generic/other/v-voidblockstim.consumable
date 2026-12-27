@@ -1,0 +1,19 @@
+{
+  "itemName" : "v-voidblockstim",
+  "price" : 1000,
+  "rarity" : "Rare",
+  "category" : "medicine",
+  "inventoryIcon" : "v-voidblockstim.png",
+  "builder" : "/items/buildscripts/v-builditem.lua",
+  "description" : "Protects the user against Voidlash. 3 minute duration.",
+  "shortdescription" : "Voidlash Immunity",
+  // "maxStack" : 1,
+  "effects" : [ [
+    {
+      "effect" : "v-voidblockstim",
+      "duration" : 300
+    }
+  ] ],
+  "emote" : "",
+  "emitters" : [ "drinking" ]
+}
