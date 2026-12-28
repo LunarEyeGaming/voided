@@ -79,6 +79,7 @@ function init()
   worldTypeStayTime = storage.worldTypeStayTimes[worldType]
 
   message.setHandler("v-titanOfDarknessVictory", function()
+    sb.logInfo("v-titanofdarknessspawn.lua: victory")
     storage.lastTitanSpawnTime = world.time()  -- Update lastTitanSpawnTime variable.
   end)
 

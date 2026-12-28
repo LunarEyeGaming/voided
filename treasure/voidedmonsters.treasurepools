@@ -567,6 +567,46 @@
       "allowDuplication" : false
     }]
   ],
+  "v-riftmageTreasure" : [
+    [1, {
+      "pool" : [
+        {"weight" : 0.790, "pool" : "noMeatMonsterTreasure"},
+        {"weight" : 0.100, "item" : "hardenedcarapace"},
+        {"weight" : 0.100, "item" : "v-manifoldstructure"},
+        {"weight" : 0.010, "item" : "v-indescribable"}
+      ],
+      "poolRounds" : [
+        [0.20, 0],
+        [0.80, 1]
+      ],
+      "allowDuplication" : false
+    }]
+  ],
+  "v-riftdevourerTreasure" : [
+    [1, {
+      "pool" : [
+        {"weight" : 0.900, "pool" : "noMeatMonsterTreasure"},
+        {"weight" : 0.100, "item" : "v-manifoldstructure"}
+      ],
+      "poolRounds" : [
+        [0.20, 0],
+        [0.80, 1]
+      ],
+      "allowDuplication" : false
+    }]
+  ],
+  // "v-riftremnantTreasure" : [
+  //   [1, {
+  //     "pool" : [
+  //       {"weight" : 0.99, "pool" : "v-riftremnantItem"},
+  //       {"weight" : 0.01, "item" : "v-indescribable"}
+  //     ],
+  //     "poolRounds" : [
+  //       [1, 1]
+  //     ],
+  //     "allowDuplication" : true
+  //   }]
+  // ],
   "v-riftremnantTreasure" : [
     [1, {
       "pool" : [
