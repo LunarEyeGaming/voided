@@ -139,7 +139,7 @@
             "charge" : {
               "properties" : {
                 "image" : "<partImage>:charge.<frame>",
-                "damageArea" : [[2.5, 0.0], [1.768, 1.768], [0.0, 2.5], [-1.768, 1.768], [-2.5, 0.0], [-1.768, -1.768], [-0.0, -2.5], [1.768, -1.768]]
+                "damageArea" : [[1.5, 0.0], [1.061, 1.061], [0.0, 1.5], [-1.061, 1.061], [-1.5, 0.0], [-1.061, -1.061], [-0.0, -1.5], [1.061, -1.061]]
               }
             },
             "spitwindup" : {
@@ -261,6 +261,7 @@
   "sounds" : {
     "aggroHop" : [ "/sfx/npc/monsters/monster_surprise.ogg" ],
     "deathPuff" : [ "/sfx/npc/enemydeathpuff.ogg" ],
-    "spit" : [ "/sfx/npc/monsters/v_riftdevourer3_spit1.ogg", "/sfx/npc/monsters/v_riftdevourer3_spit2.ogg" ]
+    "spit" : [ "/sfx/npc/monsters/v_riftdevourer3_spit1.ogg", "/sfx/npc/monsters/v_riftdevourer3_spit2.ogg" ],
+    "heal" : [ "/sfx/statuseffects/powerup.ogg" ]
   }
 }

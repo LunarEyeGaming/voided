@@ -127,7 +127,7 @@
             "charge" : {
               "properties" : {
                 "image" : "<partImage>:charge.<frame>",
-                "damageArea" : [[2.0, 0.0], [1.414, 1.414], [0.0, 2.0], [-1.414, 1.414], [-2.0, 0.0], [-1.414, -1.414], [-0.0, -2.0], [1.414, -1.414]]
+                "damageArea" : [[1.0, 0.0], [0.707, 0.707], [0.0, 1.0], [-0.707, 0.707], [-1.0, 0.0], [-0.707, -0.707], [-0.0, -1.0], [0.707, -0.707]]
               }
             }
           },
@@ -238,6 +238,7 @@
 
   "sounds" : {
     "aggroHop" : [ "/sfx/npc/monsters/monster_surprise.ogg" ],
-    "deathPuff" : [ "/sfx/npc/enemydeathpuff.ogg" ]
+    "deathPuff" : [ "/sfx/npc/enemydeathpuff.ogg" ],
+    "heal" : [ "/sfx/statuseffects/powerup.ogg" ]
   }
 }

@@ -19,4 +19,5 @@ end
 function heal(amount)
   status.modifyResource("health", amount)
   animator.burstParticleEmitter("heal")
+  animator.playSound("heal")
 end
