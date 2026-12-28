@@ -33,7 +33,6 @@ local spawnAttemptInterval  -- How often the script should attempt to spawn the 
 local spawnProbability  -- The chance of the spawn succeeding
 local titanMonsterType  -- The monster type of the Titan of Darkness
 local titanLevel  -- The level of the Titan of Darkness to use
-local firstEncounterStagehand  -- Stagehand type for the first encounter
 
 local spawnAttemptTimer  -- Amount of time elapsed since the last spawn attempt
 local worldTypeStayTime  -- Amount of time that the player has spent on the current world so far
@@ -60,13 +59,8 @@ function init()
   spawnProbability = 0.5
   titanMonsterType = "v-titanofdarkness"
   titanLevel = 10
-  firstEncounterStagehand = "v-titanfirstencounter"
 
   spawnAttemptTimer = 0
-
-  if storage.firstEncounter == nil then
-    storage.firstEncounter = true
-  end
 
   if not storage.lastTitanSpawnTime then
     storage.lastTitanSpawnTime = world.time()
@@ -84,9 +78,8 @@ function init()
   -- Cache world type stay time for current world.
   worldTypeStayTime = storage.worldTypeStayTimes[worldType]
 
-  message.setHandler("v-titanOfDarknessSpawned", function()
+  message.setHandler("v-titanOfDarknessVictory", function()
     storage.lastTitanSpawnTime = world.time()  -- Update lastTitanSpawnTime variable.
-    storage.firstEncounter = false
   end)
 
   script.setUpdateDelta(60)
@@ -101,27 +94,18 @@ function update(dt)
     and world.time() > storage.lastTitanSpawnTime + minSpawnCooldown  -- If the Titan spawning cooldown has ended...
     and worldTypeStayTime > minPlanetStayTime then  -- And the player has stayed for longer than minPlanetStayTime...
       if hasStrongEnoughEquipment() then  -- If the player has strong enough equipment...
-        if storage.firstEncounter then
-          world.spawnStagehand(mcontroller.position(), firstEncounterStagehand, {
-            masterId = player.id(),
-            monsterType = titanMonsterType,
-            monsterParameters = {level = titanLevel}
-          })
-        else
-          world.spawnStagehand(mcontroller.position(), "v-titanpassivespawner", {
-            masterId = player.id(),
-            monsterType = titanMonsterType,
-            monsterParameters = {level = titanLevel},
-            spawnRegion  = {-1000, -500, 1000, 500}
-          })
-        end
+        world.spawnStagehand(mcontroller.position(), "v-titanpassivespawner", {
+          masterId = player.id(),
+          monsterType = titanMonsterType,
+          monsterParameters = {level = titanLevel},
+          spawnRegion = {-1000, -500, 1000, 500}
+        })
       else
         world.spawnStagehand(mcontroller.position(), "v-titanpassivespawner", {
           masterId = player.id(),
           monsterType = titanMonsterType,
           monsterParameters = {level = titanLevel, behavior = "v-titanofdarknesspassive"}
         })
-        -- world.spawnMonster(titanMonsterType, mcontroller.position(), {level = titanLevel, behavior = "v-titanofdarknesspassive"})
       end
     end
 

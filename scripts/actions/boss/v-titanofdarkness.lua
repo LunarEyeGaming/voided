@@ -482,7 +482,7 @@ function v_titanSearch(args)
     local maxAttempts = args.flyMaxSelectionAttempts or 10
     local lerpStep = args.flySelectionLerpStep or 1
     local maxDistance = args.flySelectionMaxDistance or 20
-    local targetPos = world.entityPosition(args.target)
+    local targetPos = args.targetPosition or world.entityPosition(args.target)
     local nextPos = findRandomAirPosition(maxAttempts, targetPos, args.flySelectionArea, args.flyRequiredAirRegion,
     lerpStep, maxDistance, args.liquidBlacklist, args.liquidWhitelist)
 
