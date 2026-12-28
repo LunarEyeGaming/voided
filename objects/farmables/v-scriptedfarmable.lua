@@ -37,6 +37,12 @@ function init()
     animator.setGlobalTag("alt", "0")
   end
 
+  if stageConfig.lightColor then
+    object.setLightColor(stageConfig.lightColor)
+  else
+    object.setLightColor({0, 0, 0})
+  end
+
   positionData = {}
 
   vTime.addInterval(1, updateStage)
