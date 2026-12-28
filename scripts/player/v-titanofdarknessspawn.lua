@@ -78,7 +78,7 @@ function init()
   -- Cache world type stay time for current world.
   worldTypeStayTime = storage.worldTypeStayTimes[worldType]
 
-  message.setHandler("v-titanOfDarknessVictory", function()
+  message.setHandler("v-titanofdarknessspawn-victory", function()
     sb.logInfo("v-titanofdarknessspawn.lua: victory")
     storage.lastTitanSpawnTime = world.time()  -- Update lastTitanSpawnTime variable.
   end)

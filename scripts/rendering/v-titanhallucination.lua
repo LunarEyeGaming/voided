@@ -55,7 +55,7 @@ function init()
     end
   end)
 
-  message.setHandler("v-titanOfDarknessVictory", function()
+  message.setHandler("v-titanhallucination-victory", function()
     sb.logInfo("v-titanhallucination.lua: victory")
     fearLevel = fearLevel * victoryFearDecreaseMultiplier
   end)
