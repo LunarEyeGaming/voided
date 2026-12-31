@@ -46,9 +46,9 @@ function updateStage()
   end
 end
 
-function die()
+function die(smash)
   local stageConfig = stages[storage.stage]
-  if harvestOnDestroy and isInVoidZone then  -- Don't drop harvest items when invisible
+  if harvestOnDestroy and isInVoidZone and not smash then  -- Don't drop harvest items when invisible
     if stageConfig.cascadeHarvest then
       while stageConfig.cascadeHarvest do
         harvest(stageConfig.harvestPool)

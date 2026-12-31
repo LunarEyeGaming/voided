@@ -62,12 +62,16 @@ function onInteraction()
   elseif stageConfig.harvestPool then
     harvest(stageConfig.harvestPool)
 
-    setStage(stageConfig.resetToStage + 1)
+    if stageConfig.resetToStage then
+      setStage(stageConfig.resetToStage + 1)
+    else
+      object.smash(true)
+    end
   end
 end
 
-function die()
-  if harvestOnDestroy then
+function die(smash)
+  if harvestOnDestroy and not smash then
     if stageConfig.cascadeHarvest then
       while stageConfig.cascadeHarvest do
         harvest(stageConfig.harvestPool)
