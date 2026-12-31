@@ -1,0 +1,57 @@
+{
+  "objectName" : "v-sunpepperseed",
+  "colonyTags" : ["nature"],
+  "rarity" : "Common",
+  "category" : "seed",
+  "description" : "<todo>",
+  "shortdescription" : "Sun Pepper Seed",
+  "objectType" : "farmable",
+  "printable" : false,
+  "price" : 38,
+
+  "apexDescription" : "<todo>",
+  "avianDescription" : "<todo>",
+  "floranDescription" : "<todo>",
+  "glitchDescription" : "<todo>",
+  "humanDescription" : "<todo>",
+  "hylotlDescription" : "<todo>",
+  "novakidDescription" : "<todo>",
+
+  "inventoryIcon" : "sunpepperseedicon.png",
+
+  "tooltipKind" : "seed",
+  "largeImage" : "sunpepperseed.png:default.2.0",
+
+
+  "orientations" : [
+    {
+      "dualImage" : "sunpepperseed.png:<color>.<stage>.<alt>",
+      "imagePosition" : [0, 0],
+      "frames" : 1,
+      "animationCycle" : 0.5,
+
+      "spaces" : [ [1, 0], [0, 0], [1, 1], [0, 1], [1, 2], [0, 2] ],
+      "requireTilledAnchors" : true,
+      "anchors" : [ "bottom" ]
+
+    }
+  ],
+
+  "radioMessagesOnPickup" : [ "pickupseed" ],
+
+  "stages" : [
+    {
+      "duration" : [870, 930]
+    },
+    {
+      "duration" : [870, 930]
+    },
+    {
+      "alts" : 5,
+      "harvestPool" : "v-sunpepperHarvest"
+    }
+  ],
+
+  "consumeSoilMoisture" : false,
+  "maxImmersion" : 0.125
+}

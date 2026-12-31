@@ -1,0 +1,25 @@
+{
+  "itemName" : "v-sunpepper",
+  "rarity" : "Uncommon",
+  "price" : 20,
+  "category" : "food",
+  "inventoryIcon" : "v-sunpepper.png",
+  "description" : "A metallic fruit, electrically charged by the atmosphere.",
+  "shortdescription" : "Sun Pepper",
+  "foodValue" : 6,
+  "effects" : [ [
+    {
+      "effect" : "v-evaporating",
+      "duration" : 0.9
+    }
+  ] ],
+  "tooltipKind" : "food",
+  "builder" : "/items/buildscripts/v-buildfood.lua",
+  "maxStack" : 1,
+  "itemAgingScripts" : ["/scripts/items/rotting.lua"],
+  "rottingMultiplier" : 1.0,
+  "blockingEffects" : [
+    "wellfed"
+  ],
+  "learnBlueprintsOnPickup" : ["v-microchips", "v-dotefruitblend"]
+}
