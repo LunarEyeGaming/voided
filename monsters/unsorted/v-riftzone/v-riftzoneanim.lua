@@ -83,25 +83,6 @@ function updateParticles()
   end
 end
 
-function simulate(particlePosition, particleVelocity, zonePosition, zoneVelocity, zoneSize, stepSize, maxTime)
-  local time = 0
-  -- Copy vectors
-  local pp = {particlePosition[1], particlePosition[2]}
-  local zp = {zonePosition[1], zonePosition[2]}
-
-  while time <= maxTime do
-    -- Update positions
-    pp[1] = pp[1] + particleVelocity[1] * stepSize
-    pp[2] = pp[2] + particleVelocity[2] * stepSize
-    zp[1] = zp[1] + zoneVelocity[1] * stepSize
-    zp[2] = zp[2] + zoneVelocity[2] * stepSize
-
-    -- Check if
-
-    time = time + stepSize
-  end
-end
-
 function updateRift()
   local riftSize = animationConfig.animationParameter("riftSize")
 
