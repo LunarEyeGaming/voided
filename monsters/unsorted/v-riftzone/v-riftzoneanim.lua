@@ -13,6 +13,7 @@ local angleOffset
 local rotateRate
 local timer
 local noiseSource
+local erraticNoiseSource
 
 local oldInit = init or function() end
 local oldUpdate = update or function() end
@@ -44,9 +45,17 @@ function init()
     frequency = 1,
     amplitude = 0.5
   })
+  erraticNoiseSource = sb.makePerlinSource({
+    type = "perlin",
+    seed = 0,
+    octaves = 1,
+    frequency = 20,
+    amplitude = 2
+  })
 end
 
 function update()
+  localAnimator.clearLightSources()
   localAnimator.clearDrawables()
 
   oldUpdate()
@@ -93,18 +102,27 @@ function updateRift()
     angleOffset = angleOffset - 2 * math.pi
   end
 
+  local erraticAmountRatio = riftSize / 35
   local numPoints = 50
   local riftPoly = {}
   -- Generate a poly that forms an ellipse.
   for i = 1, numPoints do
-    local offset = noiseSource:get(i, timer)
+    local offset = util.lerp(math.max(0, erraticAmountRatio - 0.8) * 5, erraticNoiseSource:get(i, timer), noiseSource:get(i, timer))
     local pos = vEllipse.point({0, 0}, riftSize + offset, i, numPoints, -angleOffset)
     table.insert(riftPoly, pos)
+  end
+  local riftLights = {}
+  -- Generate a poly that forms an ellipse.
+  for i = 1, numPoints do
+    local pos = vEllipse.point({0, 0}, riftSize - 1, i, numPoints)
+    table.insert(riftLights, pos)
   end
 
   if riftPoly then
     drawRiftPoly(riftPoly, entity.position(), riftSize)
   end
+
+  drawRiftLights(riftLights, entity.position())
 end
 
 function drawRiftPoly(poly_, center, riftSize)
@@ -171,6 +189,15 @@ function drawRiftPoly(poly_, center, riftSize)
   --   fullbright = true
   -- }, "ForegroundOverlay+257")
   drawLine(poly_[#poly_], poly_[1], images[#poly_])
+end
+
+function drawRiftLights(lights, center)
+  for _, lightPos in ipairs(lights) do
+    localAnimator.addLightSource({
+      position = vec2.add(lightPos, center),
+      color = {85, 64, 128}
+    })
+  end
 end
 
 function matMultiply(m1, m2)
