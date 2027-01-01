@@ -1,0 +1,28 @@
+{
+  "itemName" : "v-solarsauce",
+  "price" : 40,
+  "rarity" : "Legendary",
+  "category" : "drink",
+  "inventoryIcon" : "v-solarsauce.png",
+  "description" : "'Taste the heat of fusion!'",
+  "shortdescription" : "Solar Sauce",
+  "maxStack" : 1,
+  "foodValue" : 3,
+  "effects" : [ [
+    {
+      "effect" : "v-supernova",
+      "duration" : 30
+    },
+    {
+      "effect" : "v-evaporating",
+      "duration" : 0.5
+    }
+  ] ],
+  "blockingEffects" : [
+    "wellfed"
+  ],
+  "emote" : "",
+  "emitters" : [ "drinking" ],
+
+  "builder" : "/items/buildscripts/v-buildfood.lua"
+}

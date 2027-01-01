@@ -1,0 +1,20 @@
+{
+  "projectileName" : "v-solarsaucenova",
+  "image" : "/projectiles/invisibleprojectile/invisibleprojectile.png",
+  "timeToLive" : 0.6,
+  "animationCycle" : 1,
+  "frameNumber" : 1,
+  "fullbright" : true,
+  "speed" : 0,
+  "damagePoly" : [ [-80, 0], [-50, -50], [0, -80], [50, -50], [80, 0], [50, 50], [0, 80], [-50, 50] ],
+  "animationLoops" : true,
+  "piercing" : true,
+  "bounces" : -1,
+  "flippable" : true,
+  "lightColor" : [253, 143, 77],
+  "power" : 2,
+  "knockback" : 60,
+  "damageKind" : "fireplasma",
+  "statusEffects" : [ "burning" ],
+  "renderLayer" : "ForegroundEntity+10"
+}

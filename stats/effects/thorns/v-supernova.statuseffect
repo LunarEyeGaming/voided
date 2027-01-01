@@ -1,0 +1,23 @@
+{
+  "name" : "v-supernova",
+  "effectConfig" : {
+    "minRange" : 0.5,
+
+    "border" : "1;FF550099;00000000",
+
+    "damageMultiplier" : 1.0,
+    "damageProjectileType" : "v-supernova",
+
+    "cooldown" : 3,
+
+    "minTriggerDamage" : 30
+  },
+  "defaultDuration" : 60,
+
+  "scripts" : [
+    "thorns.lua"
+  ],
+
+  "label" : "Supernova - Taking damage unleashes a massive explosion",
+  "icon" : "/interface/statuses/nova.png"
+}
