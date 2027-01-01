@@ -122,11 +122,11 @@ function updateRift()
   end
 
   if riftPoly then
-    drawRiftPoly(riftPoly, entity.position())
+    drawRiftPoly(riftPoly, entity.position(), riftSize)
   end
 end
 
-function drawRiftPoly(poly_, center)
+function drawRiftPoly(poly_, center, riftSize)
   local outlineThickness = 24
   local outlineColor = {35, 19, 46, 255}
   local bgColor = {0, 0, 0}
@@ -158,12 +158,13 @@ function drawRiftPoly(poly_, center)
   local drawLine = function(from, to, image)
     local angle = vec2.angle(vec2.sub(to, from))
     local length = vec2.mag(vec2.sub(to, from))
-    local scale = (length + 0.5) / 6
+    local xScale = (length + 0.5) / 6
+    local yScale = riftSize / 35
     local midpoint = vec2.mul(vec2.add(from, to), 1 / 2)
     localAnimator.addDrawable({
       image = image,
       position = vec2.add(midpoint, center),
-      transformation = rotateMat(angle, scaleMat({scale, 1})),
+      transformation = rotateMat(angle, scaleMat({xScale, yScale})),
       fullbright = true
     }, "ForegroundOverlay+257")
   end
