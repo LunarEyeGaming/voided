@@ -7,7 +7,44 @@ local emitterConfig
 local emitterInterval
 local emitterTimer
 
+local pointOffsets
+local images
+local angleOffset
+local rotateRate
+local timer
+local noiseSource
+
+local oldInit = init or function() end
 local oldUpdate = update or function() end
+
+local scaleMat
+local rotateMat
+
+function init()
+  oldInit()
+
+  local numPoints = 50
+  pointOffsets = {}
+  -- Generate a poly that forms an ellipse.
+  for _ = 1, numPoints do
+    table.insert(pointOffsets, util.randomInRange({-1.5, 1.5}))
+  end
+  images = {}
+  for _ = 1, numPoints do
+    table.insert(images, "/monsters/unsorted/v-riftzone/riftzoneborder.png:" .. math.random(0, 2))
+  end
+
+  rotateRate = math.pi / 2
+  angleOffset = 0
+  timer = 0
+  noiseSource = sb.makePerlinSource({
+    type = "perlin",
+    seed = 0,
+    octaves = 3,
+    frequency = 1,
+    amplitude = 0.5
+  })
+end
 
 function update()
   localAnimator.clearDrawables()
@@ -68,11 +105,20 @@ end
 function updateRift()
   local riftSize = animationConfig.animationParameter("riftSize")
 
+  timer = timer + script.updateDt()
+
+  angleOffset = angleOffset + rotateRate * script.updateDt()
+  if angleOffset > 2 * math.pi then
+    angleOffset = angleOffset - 2 * math.pi
+  end
+
   local numPoints = 50
   local riftPoly = {}
   -- Generate a poly that forms an ellipse.
   for i = 1, numPoints do
-    table.insert(riftPoly, vEllipse.point({0, 0}, riftSize + util.randomInRange({-0.5, 0.5}), i, numPoints))
+    local offset = noiseSource:get(i, timer)
+    local pos = vEllipse.point({0, 0}, riftSize + offset, i, numPoints, -angleOffset)
+    table.insert(riftPoly, pos)
   end
 
   if riftPoly then
@@ -81,8 +127,8 @@ function updateRift()
 end
 
 function drawRiftPoly(poly_, center)
-  local outlineThickness = 1
-  local outlineColor = {255, 255, 255, 26}
+  local outlineThickness = 24
+  local outlineColor = {35, 19, 46, 255}
   local bgColor = {0, 0, 0}
   local darknessColor = {18, 5, 20, 127}
   local outlinePoly = {}
@@ -109,23 +155,84 @@ function drawRiftPoly(poly_, center)
   --   fullbright = true
   -- }, "ForegroundOverlay+255")
 
-  -- Draw outline on top of fill
-  for i = 1, #poly_ - 1 do
+  local drawLine = function(from, to, image)
+    local angle = vec2.angle(vec2.sub(to, from))
+    local length = vec2.mag(vec2.sub(to, from))
+    local scale = (length + 0.5) / 6
+    local midpoint = vec2.mul(vec2.add(from, to), 1 / 2)
     localAnimator.addDrawable({
-      line = {poly_[i], poly_[i + 1]},
-      width = outlineThickness,
-      position = center,
-      color = outlineColor,
+      image = image,
+      position = vec2.add(midpoint, center),
+      transformation = rotateMat(angle, scaleMat({scale, 1})),
       fullbright = true
     }, "ForegroundOverlay+257")
   end
 
+  -- Draw outline on top of fill
+  for i = 1, #poly_ - 1 do
+    -- localAnimator.addDrawable({
+    --   line = {poly_[i], poly_[i + 1]},
+    --   width = outlineThickness,
+    --   position = center,
+    --   color = outlineColor,
+    --   fullbright = true
+    -- }, "ForegroundOverlay+257")
+    drawLine(poly_[i], poly_[i + 1], images[i])
+  end
+
   -- Add last point after loop to complete the outline
-  localAnimator.addDrawable({
-    line = {poly_[#poly_], poly_[1]},
-    width = outlineThickness,
-    position = center,
-    color = outlineColor,
-    fullbright = true
-  }, "ForegroundOverlay+257")
+  -- localAnimator.addDrawable({
+  --   line = {poly_[#poly_], poly_[1]},
+  --   width = outlineThickness,
+  --   position = center,
+  --   color = outlineColor,
+  --   fullbright = true
+  -- }, "ForegroundOverlay+257")
+  drawLine(poly_[#poly_], poly_[1], images[#poly_])
+end
+
+function matMultiply(m1, m2)
+  return {
+    {m1[1][1] * m2[1][1] + m1[1][2] * m2[2][1] + m1[1][3] * m2[3][1],
+     m1[1][1] * m2[1][2] + m1[1][2] * m2[2][2] + m1[1][3] * m2[3][2],
+     m1[1][1] * m2[1][3] + m1[1][2] * m2[2][3] + m1[1][3] * m2[3][3]},
+    {m1[2][1] * m2[1][1] + m1[2][2] * m2[2][1] + m1[2][3] * m2[3][1],
+     m1[2][1] * m2[1][2] + m1[2][2] * m2[2][2] + m1[2][3] * m2[3][2],
+     m1[2][1] * m2[1][3] + m1[2][2] * m2[2][3] + m1[2][3] * m2[3][3]},
+    {m1[3][1] * m2[1][1] + m1[3][2] * m2[2][1] + m1[3][3] * m2[3][1],
+     m1[3][1] * m2[1][2] + m1[3][2] * m2[2][2] + m1[3][3] * m2[3][2],
+     m1[3][1] * m2[1][3] + m1[3][2] * m2[2][3] + m1[3][3] * m2[3][3]}
+  }
+end
+
+function scaleMat(scale, mat)
+  if mat then
+    return matMultiply({
+      {scale[1], 0, 0},
+      {0, scale[2], 0},
+      {0, 0, 1}
+    }, mat)
+  else
+    return {
+      {scale[1], 0, 0},
+      {0, scale[2], 0},
+      {0, 0, 1}
+    }
+  end
+end
+
+function rotateMat(angle, mat)
+  if mat then
+      return matMultiply({
+      {math.cos(angle), -math.sin(angle), 0},
+      {math.sin(angle), math.cos(angle), 0},
+      {0, 0, 1}
+    }, mat)
+  else
+    return {
+      {math.cos(angle), -math.sin(angle), 0},
+      {math.sin(angle), math.cos(angle), 0},
+      {0, 0, 1}
+    }
+  end
 end
