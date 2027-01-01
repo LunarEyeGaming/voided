@@ -1,0 +1,28 @@
+{
+  "itemName" : "v-solarwings",
+  "rarity" : "Uncommon",
+  "price" : 25,
+  "category" : "food",
+  "inventoryIcon" : "v-solarwings.png",
+  "description" : "Hot wings laced with solar sauce.",
+  "shortdescription" : "Solar Wings",
+  "foodValue" : 15,
+  "tooltipKind" : "food",
+  "builder" : "/items/buildscripts/v-buildfood.lua",
+  "maxStack" : 1,
+  "itemAgingScripts" : ["/scripts/items/rotting.lua"],
+  "rottingMultiplier" : 0.5,
+  "effects" : [ [
+    {
+      "effect" : "v-supernova",
+      "duration" : 180
+    },
+    {
+      "effect" : "v-evaporating",
+      "duration" : 0.5
+    }
+  ] ],
+  "blockingEffects" : [
+    "wellfed"
+  ]
+}
