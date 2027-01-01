@@ -158,7 +158,7 @@ function drawRiftPoly(poly_, center, riftSize)
     local angle = vec2.angle(vec2.sub(to, from))
     local length = vec2.mag(vec2.sub(to, from))
     local xScale = (length + 0.5) / 6
-    local yScale = riftSize / 35
+    local yScale = math.min(1, riftSize / 35 + 0.5)
     local midpoint = vec2.mul(vec2.add(from, to), 1 / 2)
     localAnimator.addDrawable({
       image = image,
